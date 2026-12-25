@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>LUMN</title>
+<meta name="description" content="LUMN, le sauna finlandais en libre-service au pied des pistes. 20 minutes à 90 °C face à la neige, 7,50 € par personne.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#08251d">
+<meta property="og:title" content="LUMN, le sauna au pied des pistes">
+<meta property="og:description" content="20 minutes à 90 °C face à la neige, 7,50 € par personne.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://pphu-slg.github.io/lumn/img/nuit.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2308251d'/%3E%3Cpath d='M8 6h5v15h11v5H8z' fill='%23ff4f1f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,300..900&family=Instrument+Sans:wght@400..700&display=swap">
+<link rel="stylesheet" href="css/site.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#reservation">Aller à la réservation</a>
+
+<header id="top">
+  <a class="logo" href="#accueil" aria-label="LUMN, accueil"><span aria-hidden="true">LUM<i>N</i></span></a>
+  <nav id="menu" aria-label="Menu principal">
+    <a href="#module">Le module</a>
+    <a href="#deroule">Le déroulé</a>
+    <a href="#tarifs">Tarifs</a>
+    <a href="#stations">Stations</a>
+    <a href="#questions">Questions</a>
+    <a href="#mes-reservations">Mes réservations</a>
+  </nav>
+  <a class="btn small" href="#reservation">Réserver</a>
+  <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu"><span></span><span></span></button>
+</header>
+
+<main id="site">
+
+<!-- ============ La scène d'ouverture ============ -->
+<section id="accueil" class="journey">
+  <div class="stage">
+    <canvas id="scene" aria-hidden="true"></canvas>
+    <div class="poster" aria-hidden="true"></div>
+
+    <div class="cap first" data-from="0" data-to=".13">
+      <h1>La chaleur finlandaise, face à la neige.</h1>
+      <p>Un sauna sec en bois massif, posé au pied des pistes. Vous réservez 20 minutes, la porte s'ouvre à l'heure dite.</p>
+      <div class="row"><a class="btn" href="#reservation">Réserver un créneau</a><span class="price">7,50 € par personne</span></div>
+    </div>
+
+    <div class="cap" data-from=".30" data-to=".43">
+      <h2>Déchaussez, entrez.</h2>
+      <p>De 8 h à 20 h, tous les jours, du 1<sup>er</sup> décembre au 20 avril.</p>
+    </div>
+    <div class="cap" data-from=".47" data-to=".60">
+      <h2>Les pistes ferment. Pas nous.</h2>
+      <p>La lumière remonte la vallée, le front de neige se vide, la cabine reste chaude.</p>
+    </div>
+    <div class="cap" data-from=".64" data-to=".76">
+      <h2>Dehors, il gèle.</h2>
+      <p>Aucun accueil, aucune caisse : votre code ouvre la porte.</p>
+    </div>
+    <div class="cap last" data-from=".88" data-to="1">
+      <h2>Vingt minutes, la montagne derrière la vitre.</h2>
+      <p>Du bois, des pierres chaudes, un air sec. Aucune vapeur artificielle.</p>
+    </div>
+
+    <div class="thermo" aria-hidden="true"><span id="degres">−4°</span></div>
+    <div class="hint" aria-hidden="true">Faites défiler</div>
+  </div>
+</section>
+
+<!-- ============ Trois chiffres qui se dilatent ============ -->
+<section id="chaleur" class="heat">
+  <h2 class="vh">L'essentiel</h2>
+  <div class="grow"><strong>20 minutes</strong><p>Un créneau court, à prix doux. Assez pour chauffer jusqu'aux os, assez bref pour repartir skier.</p></div>
+  <div class="grow"><strong>90 degrés</strong><p>La chaleur sèche du sauna finlandais, réglée et surveillée à distance.</p></div>
+  <div class="grow"><strong>9 places</strong><p>Deux niveaux de banquettes. Sauna mixte, tenue obligatoire, familles et groupes bienvenus.</p></div>
+</section>
+
+<!-- ============ Le module en 3D ============ -->
+<section id="module" class="visit">
+  <div class="stage">
+    <canvas id="maquette" role="img" aria-label="Maquette 3D du module LUMN : cabine de sauna, accueil avec distributeur et casiers, vestiaire et douche"></canvas>
+    <img class="fallback" src="img/neige.webp" alt="Le module LUMN sous la neige, cabine éclairée" loading="lazy">
+    <div class="zones">
+      <article data-zone="0" class="on">
+        <h2>Un sauna entier dans 5,50 mètres</h2>
+        <p>Il arrive par camion, se pose en une journée et repart au printemps. Continuez à défiler pour l'ouvrir, faites-le tourner du doigt.</p>
+      </article>
+      <article data-zone="1">
+        <h3>La cabine</h3>
+        <p>2,40 m de bois clair, deux niveaux de banquettes et un poêle électrique chargé de pierres. La baie vitrée regarde les pistes.</p>
+      </article>
+      <article data-zone="2">
+        <h3>L'accueil</h3>
+        <p>2 m pour poser ses affaires dans un casier, prendre de l'eau ou une tenue au distributeur, et payer sur place si besoin.</p>
+      </article>
+      <article data-zone="3">
+        <h3>Le vestiaire et la douche</h3>
+        <p>Un banc, des patères, un sol chauffé, puis une douche chaude ou froide avant de ressortir.</p>
+      </article>
+      <article data-zone="4">
+        <h3>Tout est inclus</h3>
+        <p>Le casier et la douche sont compris dans le prix du créneau.</p>
+        <a class="btn" href="#reservation">Réserver</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Le déroulé ============ -->
+<section id="deroule" class="run">
+  <h2 class="swell">Trente minutes, de vos skis à vos skis</h2>
+  <div class="slope">
+    <svg aria-hidden="true"><path class="track"/><path class="done"/><g class="skier"><circle r="13"/></g></svg>
+    <ol>
+      <li><h3>Réserver</h3><p>En ligne, ou avec le QR code affiché en station.</p></li>
+      <li><h3>Entrer</h3><p>La porte se déverrouille à l'heure de votre créneau.</p></li>
+      <li><h3>Se préparer</h3><p>Vestiaire, casier, et de l'eau si vous en avez besoin.</p></li>
+      <li><h3>Profiter</h3><p>20 minutes de chaleur sèche, face à la neige.</p></li>
+      <li><h3>Repartir</h3><p>Douche, un verre d'eau, et retour sur les pistes.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ Tarifs ============ -->
+<section id="tarifs" class="prices">
+  <div class="wrap two">
+    <div>
+      <h2 class="swell">Combien serez-vous ?</h2>
+      <p class="lede">Touchez une place sur les banquettes. On calcule la formule la moins chère.</p>
+      <div id="benches" class="benches" role="group" aria-label="Nombre de personnes"></div>
+      <div class="chips" id="t-duree" role="group" aria-label="Durée"></div>
+    </div>
+    <div class="bill" aria-live="polite">
+      <p id="bill-who"></p>
+      <strong id="bill-total"></strong>
+      <p id="bill-why"></p>
+      <a class="btn dark" id="bill-go" href="#reservation">Choisir un créneau</a>
+    </div>
+  </div>
+  <div class="wrap">
+    <table>
+      <caption>Tous les tarifs</caption>
+      <thead><tr><th scope="col">Durée</th><th scope="col">Par personne</th><th scope="col">Cabine pour vous seuls</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">20 min</th><td>7,50 €</td><td>50 €</td></tr>
+        <tr><th scope="row">40 min</th><td>15 €</td><td>95 €</td></tr>
+        <tr><th scope="row">60 min</th><td>22,50 €</td><td>135 €</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============ Après-ski ============ -->
+<section class="photo" id="groupe">
+  <img src="img/apres-ski.webp" alt="Le module LUMN au cœur d'un village, à côté d'une terrasse avec un brasero" loading="lazy">
+  <div class="over">
+    <h2 class="swell">Une heure rien qu'à vous</h2>
+    <p>135 € la cabine, jusqu'à 9 personnes. À neuf, cela fait 15 € chacun.</p>
+    <a class="btn" href="#reservation" data-preset="9,3,prive">Privatiser une heure</a>
+  </div>
+</section>
+
+<!-- ============ Distributeur ============ -->
+<section id="distributeur" class="vend">
+  <div class="wrap two">
+    <div>
+      <h2 class="swell">Venu sans maillot ?</h2>
+      <p class="lede">Le distributeur du module a ce qu'il faut : de l'eau, des boissons et des tenues en fibre de bambou. Comptez entre 2 et 15 €.</p>
+      <p class="note">Gamme indicative, elle sera ajustée selon la station.</p>
+      <p id="vend-say" aria-live="polite">Appuyez sur un article.</p>
+    </div>
+    <div class="machine">
+      <div class="shelves" id="shelves"></div>
+      <div class="tray" id="tray"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Stations ============ -->
+<section id="stations" class="peaks">
+  <div class="wrap">
+    <h2 class="swell">Cinq stations en discussion</h2>
+    <p class="lede">Liste indicative pour la saison 2026 – 2027, à confirmer avant l'ouverture.</p>
+    <div id="range" class="range"></div>
+    <div class="row">
+      <button class="btn ghost" id="locate" type="button">Trouver la plus proche</button>
+      <span id="locate-say" aria-live="polite"></span>
+    </div>
+    <div class="pro">
+      <h3>Vous dirigez une station ?</h3>
+      <p>Il nous faut un emplacement d'environ 8 × 4 m avec de la vue et du passage, une prise triphasée, une arrivée d'eau et une évacuation. Nous nous occupons du reste. Adresse de contact à venir.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Questions ============ -->
+<section id="questions" class="faq">
+  <div class="wrap two">
+    <div><h2 class="swell">Avant de venir</h2></div>
+    <div>
+      <details open><summary>Faut-il un maillot ?</summary><p>Oui. Le sauna est mixte et la tenue est obligatoire. Si vous n'avez rien, le distributeur propose des tenues en bambou.</p></details>
+      <details><summary>Est-ce que 20 minutes à 90 °C, c'est trop ?</summary><p>Rien n'oblige à rester jusqu'au bout. Une séance de 10 à 15 minutes suffit, et la porte s'ouvre toujours de l'intérieur. Asseyez-vous en bas si vous débutez : il y fait moins chaud.</p></details>
+      <details id="sante"><summary>À qui le sauna est-il déconseillé ?</summary><p>Demandez l'avis d'un médecin avant de venir si vous êtes enceinte, si vous avez un problème de cœur ou de tension, ou si vous suivez un traitement. Pas d'alcool avant ni pendant. Les enfants restent accompagnés d'un adulte. Buvez de l'eau, et sortez dès que vous vous sentez mal. En cas d'urgence, appelez le 112.</p></details>
+      <details><summary>Qui surveille, s'il n'y a personne ?</summary><p>Le poêle est contrôlé à distance et se coupe tout seul en cas de surchauffe. Les abords et l'accueil sont prévus sous vidéosurveillance, et un interphone relie le module à notre assistance. Un prestataire local nettoie chaque jour.</p></details>
+      <details><summary>Puis-je venir sans réserver ?</summary><p>Oui, s'il reste de la place : un terminal de paiement est prévu à l'entrée.</p></details>
+      <details id="confidentialite"><summary>Que deviennent mes données ?</summary><p>Ce site est une démonstration. Les réservations restent dans votre navigateur, rien n'est envoyé ni débité. Les mentions légales et les conditions de vente seront publiées avant l'ouverture des ventes.</p><p><button class="link" type="button" id="wipe">Effacer mes données de ce navigateur</button> <span id="wipe-say" aria-live="polite"></span></p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ============ Réservation ============ -->
+<main id="reservation" class="page" hidden>
+  <div class="wrap">
+    <h1 id="book-title">Réserver un créneau</h1>
+    <p class="demo">Démonstration : les disponibilités sont simulées, aucune place n'est retenue et rien n'est débité.</p>
+    <form id="book" novalidate>
+      <div class="steps">
+        <fieldset>
+          <legend>Vous êtes</legend>
+          <div class="stepper"><button type="button" id="less" aria-label="Une personne de moins">−</button><output id="count" aria-live="polite">2</output><button type="button" id="more" aria-label="Une personne de plus">+</button></div>
+          <div class="chips" id="b-duree" role="group" aria-label="Durée"></div>
+          <div class="chips" id="b-mode" role="group" aria-label="Formule"></div>
+        </fieldset>
+        <fieldset>
+          <legend>Où et quand</legend>
+          <label for="station">Station souhaitée <small>(liste indicative)</small></label>
+          <select id="station"></select>
+          <div class="days" id="days" role="group" aria-label="Jour"></div>
+        </fieldset>
+        <fieldset>
+          <legend>Votre heure</legend>
+          <p class="note" id="slot-note"></p>
+          <div class="slots" id="slots"></div>
+        </fieldset>
+        <fieldset>
+          <legend>Pour finir</legend>
+          <label for="prenom">Prénom</label>
+          <input id="prenom" autocomplete="given-name" maxlength="40">
+          <label class="check"><input type="checkbox" id="sante-ok"><span>J'ai lu les <a href="#sante">consignes de santé</a> : pas d'alcool, avis médical en cas de grossesse, de problème de cœur ou de tension, enfants accompagnés, et je sors si je me sens mal.</span></label>
+        </fieldset>
+      </div>
+      <aside class="recap" aria-live="polite">
+        <div id="recap"></div>
+        <p class="error" id="error" role="alert"></p>
+        <button class="btn" type="submit" id="submit">Confirmer</button>
+        <button class="link" type="button" id="cancel-edit" hidden>Garder l'ancien créneau</button>
+      </aside>
+    </form>
+    <div id="ticket" hidden></div>
+  </div>
+</main>
+
+<!-- ============ Mes réservations ============ -->
+<main id="mes-reservations" class="page" hidden>
+  <div class="wrap">
+    <h1>Mes réservations</h1>
+    <p class="demo">Elles sont gardées dans ce navigateur, sans compte ni mot de passe.</p>
+    <div id="list"></div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <p>Sauna, front de neige<br>Alpes françaises<br>Saison 2026 – 2027</p>
+    <p>LUMN<br>Contact à venir</p>
+    <p><a href="#sante">Consignes de santé</a><br><a href="#confidentialite">Données et mentions</a><br><a href="#reservation">Réserver</a></p>
+  </div>
+  <div class="bigword" aria-hidden="true"><span>LUM<i>N</i></span></div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+<script src="js/app.js" defer></script>
+<script src="js/scene.js" defer></script>
+<script src="js/module3d.js" defer></script>
+</body>
+</html>
