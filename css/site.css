@@ -1,4 +1,4 @@
-/* LUMN. Trois couleurs prises sur place : sapin, neige, braise. Le cèdre en appoint. */
+/* LUMII. Trois couleurs prises sur place : sapin, neige, braise. Le cèdre en appoint. */
 :root{
   color-scheme:light;
   --sapin:#08251d; --sapin2:#0f382c; --neige:#f3f8f9; --glace:#cfe6ec; --braise:#ff4f1f; --cedre:#f3b98d; --encre:#08251d;
@@ -40,8 +40,7 @@ header{position:fixed;z-index:20;inset:0 0 auto;display:flex;align-items:center;
 header::before{content:"";position:absolute;z-index:-1;inset:0 0 -44px;background:linear-gradient(rgba(6,34,44,.62),transparent);pointer-events:none;transition:opacity .3s}
 header.solid::before{opacity:0}
 header.solid{background:var(--sapin)}
-.logo{font:850 27px/1 var(--display);letter-spacing:.01em;text-decoration:none;margin-right:auto;padding:9px 0}
-.logo i,.bigword i{display:inline-block;transform:scaleX(-1);font-style:normal}
+.logo{font:850 27px/1 var(--display);letter-spacing:.035em;text-decoration:none;margin-right:auto;padding:9px 0}
 nav{display:flex;gap:clamp(12px,1.9vw,28px)}
 nav a{text-decoration:none;font-size:16px;font-weight:550;padding:10px 0;background:linear-gradient(currentColor,currentColor) 0 84%/0 2px no-repeat;transition:background-size .3s}
 nav a:hover,nav a[aria-current]{background-size:100% 2px}

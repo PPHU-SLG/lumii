@@ -1,4 +1,4 @@
-/* LUMN : le module en 3D (cotes du cahier des charges : 5,50 × 2,00 × 2,20 m).
+/* LUMII : le module en 3D (cotes du cahier des charges : 5,50 × 2,00 × 2,20 m).
    Le défilement ouvre le toit et la baie, puis visite les trois zones. */
 (() => {
   const section = document.getElementById('module');
@@ -251,9 +251,9 @@
       pose(smooth); renderer.render(scene, camera);
     }
     let vis = false, raf = 0;
-    const loop = n => { raf = 0; draw(n); if (vis && !window.LUMN_STILL) raf = requestAnimationFrame(loop); };
-    new IntersectionObserver(e => { vis = e[0].isIntersecting; if (vis && !raf && !window.LUMN_STILL) { last = performance.now(); raf = requestAnimationFrame(loop); } }).observe(section);
+    const loop = n => { raf = 0; draw(n); if (vis && !window.LUMII_STILL) raf = requestAnimationFrame(loop); };
+    new IntersectionObserver(e => { vis = e[0].isIntersecting; if (vis && !raf && !window.LUMII_STILL) { last = performance.now(); raf = requestAnimationFrame(loop); } }).observe(section);
     section.classList.add('ready');
-    window.LUMN_MODULE = p => { scrollTo(0, section.offsetTop + p * (section.offsetHeight - innerHeight)); smooth = p; pose(p); renderer.render(scene, camera); };
+    window.LUMII_MODULE = p => { scrollTo(0, section.offsetTop + p * (section.offsetHeight - innerHeight)); smooth = p; pose(p); renderer.render(scene, camera); };
   }
 })();

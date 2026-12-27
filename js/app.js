@@ -1,4 +1,4 @@
-/* LUMN : navigation, calculs de prix, réservation de démonstration et petites animations. */
+/* LUMII : navigation, calculs de prix, réservation de démonstration et petites animations. */
 (() => {
   const $ = id => document.getElementById(id);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -91,9 +91,19 @@
 
   /* ---------- Réservation ---------- */
   const today = () => { const d = new Date(); d.setHours(0, 0, 0, 0); return d; };
-  const firstDay = () => new Date(Math.max(today(), SEASON[0]));
+  const firstDay = () => {
+    const d = today(), now = new Date();
+    if (now.getHours() * 60 + now.getMinutes() >= 19 * 60 + 40) d.setDate(d.getDate() + 1); // dernier créneau passé
+    return new Date(Math.max(d, SEASON[0]));
+  };
   const S = { n: 2, k: 1, mode: 'partage', station: STATIONS[0].id, date: iso(firstDay()), slot: null, name: '', ok: false, editing: null };
-  const bookings = () => store.get('lumn_bookings', []).filter(b => b && b.date && b.time);
+  // Réservations faites sous l'ancien nom : on les reprend une fois
+  const before = store.get('lumn_bookings', null);
+  if (Array.isArray(before)) {
+    const moved = before.map(b => b && b.id ? { ...b, id: String(b.id).replace(/^LUMN-/, 'LUMII-') } : b);
+    if (store.set('lumii_bookings', [...store.get('lumii_bookings', []), ...moved])) try { localStorage.removeItem('lumn_bookings'); } catch { }
+  }
+  const bookings = () => store.get('lumii_bookings', []).filter(b => b && b.date && b.time);
   const minutes = t => { const m = String(t).match(/(\d+)\D+(\d+)/); return m ? +m[1] * 60 + +m[2] : 0; };
   const sizeOf = b => +(b.size ?? b.people ?? b.party ?? 1) || 1;
 
@@ -169,11 +179,11 @@
     if (!fits(S.slot)) { drawBook(); return bad("Ce créneau vient de passer, choisissez-en un autre."); }
     if (!S.name.trim()) return bad('Indiquez votre prénom.', $('prenom'));
     if (!S.ok) return bad('Cochez la case des consignes de santé.', $('sante-ok'));
-    const all = store.get('lumn_bookings', []), old = all.findIndex(b => b.id === S.editing);
-    const b = { ...(old >= 0 ? all[old] : {}), id: old >= 0 ? all[old].id : 'LUMN-' + Array.from(crypto.getRandomValues(new Uint8Array(5)), x => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[x % 32]).join(''),
+    const all = store.get('lumii_bookings', []), old = all.findIndex(b => b.id === S.editing);
+    const b = { ...(old >= 0 ? all[old] : {}), id: old >= 0 ? all[old].id : 'LUMII-' + Array.from(crypto.getRandomValues(new Uint8Array(5)), x => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[x % 32]).join(''),
       date: S.date, time: `${String(Math.floor(S.slot / 60)).padStart(2, '0')}:${String(S.slot % 60).padStart(2, '0')}`, size: S.n, slots: S.k, mode: S.mode, station: S.station, name: S.name.trim(), price: price(S.n, S.k, S.mode) };
     if (old >= 0) all[old] = b; else all.push(b);
-    const saved = store.set('lumn_bookings', all), edited = S.editing;
+    const saved = store.set('lumii_bookings', all), edited = S.editing;
     Object.assign(S, { slot: null, ok: false, editing: null });
     $('book').hidden = true; $('ticket').hidden = false;
     $('book-title').textContent = edited ? "C'est changé." : `À bientôt, ${b.name}.`;
@@ -206,12 +216,12 @@
     } else if (acts === 'drop') {
       btn.parentElement.innerHTML = 'Annuler ce créneau ? <button class="link" type="button" data-act="sure">Oui, annuler</button><button class="link" type="button" data-act="keep">Le garder</button>';
       $('list').querySelector('[data-act=keep]')?.focus();
-    } else if (acts === 'sure') { store.set('lumn_bookings', store.get('lumn_bookings', []).filter(x => x.id !== id)); drawList(); }
+    } else if (acts === 'sure') { store.set('lumii_bookings', store.get('lumii_bookings', []).filter(x => x.id !== id)); drawList(); }
     else drawList();
   };
   $('wipe').onclick = () => {
     if ($('wipe').dataset.sure) {
-      try { Object.keys(localStorage).filter(k => k.startsWith('lumn_')).forEach(k => localStorage.removeItem(k)); } catch { }
+      try { Object.keys(localStorage).filter(k => /^lum(n|ii)_/.test(k)).forEach(k => localStorage.removeItem(k)); } catch { }
       $('wipe').textContent = 'Effacer mes données de ce navigateur'; delete $('wipe').dataset.sure; $('wipe-say').textContent = "C'est fait.";
     } else { $('wipe').dataset.sure = 1; $('wipe').textContent = 'Confirmer : tout effacer'; }
   };

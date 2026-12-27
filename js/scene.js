@@ -1,4 +1,4 @@
-/* LUMN : la scène d'ouverture.
+/* LUMII : la scène d'ouverture.
    Une seule surface WebGL qui enchaîne cinq photos au fil du défilement :
    alpage, module de jour, crépuscule, nuit, puis l'intérieur de la cabine. */
 (() => {
@@ -170,23 +170,22 @@ void main(){
     }
   };
 
-  /* Le mot-symbole LUMN, avec son N retourné */
+  /* Le mot-symbole LUMII */
   const word = document.createElement('canvas'); word.width = 1536; word.height = 448;
   function drawWord() {
     const c = word.getContext('2d');
     c.fillStyle = '#000'; c.fillRect(0, 0, word.width, word.height);
     c.fillStyle = '#fff'; c.textBaseline = 'alphabetic'; c.textAlign = 'center';
     c.font = '800 430px Anybody, "Arial Black", sans-serif';
-    const L = ['L', 'U', 'M', 'N'], gap = 34;
+    const L = ['L', 'U', 'M', 'I', 'I'], gap = 34;
     const box = L.map(l => { const m = c.measureText(l); return { l: m.actualBoundingBoxLeft, r: m.actualBoundingBoxRight, h: m.actualBoundingBoxAscent }; });
-    const total = box.reduce((s, b) => s + b.l + b.r, 0) + gap * 3;
+    const total = box.reduce((s, b) => s + b.l + b.r, 0) + gap * (L.length - 1);
     const cap = Math.max(...box.map(b => b.h));
     const sx = word.width / total, sy = (word.height - 6) / cap;
     let x = 0;
     L.forEach((l, i) => {
       const w = box[i].l + box[i].r;
       c.save(); c.scale(sx, sy); c.translate(x + w / 2, cap + 2);
-      if (l === 'N') c.scale(-1, 1);
       c.fillText(l, (box[i].l - box[i].r) / 2, 0); c.restore();
       x += w + gap;
     });
@@ -291,14 +290,14 @@ void main(){
   new ResizeObserver(resize).observe(canvas); resize();
 
   let visible = true, raf = 0;
-  const loop = now => { raf = 0; draw(now); if (visible && !window.LUMN_STILL) raf = requestAnimationFrame(loop); };
-  const wake = () => { if (!raf && visible && !window.LUMN_STILL) raf = requestAnimationFrame(loop); };
+  const loop = now => { raf = 0; draw(now); if (visible && !window.LUMII_STILL) raf = requestAnimationFrame(loop); };
+  const wake = () => { if (!raf && visible && !window.LUMII_STILL) raf = requestAnimationFrame(loop); };
   new IntersectionObserver(e => { visible = e[0].isIntersecting; wake(); }).observe(section);
   canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); visible = false; fail(); });
 
   (async () => {
     try {
-      await Promise.race([document.fonts.load('800 100px Anybody', 'LUMN'), new Promise(r => setTimeout(r, 2500))]).catch(() => {});
+      await Promise.race([document.fonts.load('800 100px Anybody', 'LUMII'), new Promise(r => setTimeout(r, 2500))]).catch(() => {});
       drawWord();
       const [alp, ciel, jour] = await Promise.all(['alpage', 'alpage-ciel', 'jour'].map(n => load(`img/${n}.webp`)));
       T.alp = texture(alp); sky = texture(ciel); T.jour = texture(jour);
@@ -307,10 +306,10 @@ void main(){
       ready = true; section.classList.add('ready'); wake();
       const [soir, nuit, cab] = await Promise.all(['crepuscule', 'nuit', 'cabine'].map(n => load(`img/${n}.webp`)));
       T.soir = texture(soir); T.nuit = texture(nuit); T.cab = texture(cab);
-      window.LUMN_READY = true;
+      window.LUMII_READY = true;
     } catch (err) { console.error(err); fail(); }
   })();
 
   // Pour les essais : dessine une image précise sans boucle
-  window.LUMN_FRAME = (p, t = 6) => { intro = 1; time = t; smooth = null; scrollTo(0, section.offsetTop + p * (section.offsetHeight - innerHeight)); last = performance.now(); draw(last); };
+  window.LUMII_FRAME = (p, t = 6) => { intro = 1; time = t; smooth = null; scrollTo(0, section.offsetTop + p * (section.offsetHeight - innerHeight)); last = performance.now(); draw(last); };
 })();
